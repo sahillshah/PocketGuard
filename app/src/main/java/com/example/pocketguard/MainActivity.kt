@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity(),
     private lateinit var threatProgress: ProgressBar
 
     private lateinit var sensorMonitor: SensorMonitor
-
+    private lateinit var threatEngine: ThreatEngine
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +39,6 @@ class MainActivity : AppCompatActivity(),
         val mainView = findViewById<android.view.View>(R.id.main)
 
         ViewCompat.setOnApplyWindowInsetsListener(mainView) { view, insets ->
-
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
             )
@@ -54,49 +53,27 @@ class MainActivity : AppCompatActivity(),
             insets
         }
 
+        tvSecurityStatus = findViewById(R.id.tvSecurityStatus)
+        tvSecurityMessage = findViewById(R.id.tvSecurityMessage)
 
-        // Main UI references
+        tvThreatScore = findViewById(R.id.tvThreatScore)
+        tvThreatStatus = findViewById(R.id.tvThreatStatus)
 
-        tvSecurityStatus =
-            findViewById(R.id.tvSecurityStatus)
+        tvProximity = findViewById(R.id.tvProximity)
+        tvLight = findViewById(R.id.tvLight)
+        tvMotion = findViewById(R.id.tvMotion)
 
-        tvSecurityMessage =
-            findViewById(R.id.tvSecurityMessage)
-
-        tvThreatScore =
-            findViewById(R.id.tvThreatScore)
-
-        tvThreatStatus =
-            findViewById(R.id.tvThreatStatus)
-
-        tvProximity =
-            findViewById(R.id.tvProximity)
-
-        tvLight =
-            findViewById(R.id.tvLight)
-
-        tvMotion =
-            findViewById(R.id.tvMotion)
-
-        btnArm =
-            findViewById(R.id.btnArm)
-
-        threatProgress =
-            findViewById(R.id.threatProgress)
-
-
-        // Sensor monitor
+        btnArm = findViewById(R.id.btnArm)
+        threatProgress = findViewById(R.id.threatProgress)
 
         sensorMonitor = SensorMonitor(
             this,
             this
         )
 
-
-        // Arm / Disarm button
+        threatEngine = ThreatEngine()
 
         btnArm.setOnClickListener {
-
             if (isArmed) {
                 disarmDevice()
             } else {
@@ -105,13 +82,12 @@ class MainActivity : AppCompatActivity(),
         }
     }
 
-
     private fun armDevice() {
-
         isArmed = true
 
-        tvSecurityStatus.text = "● PROTECTED"
+        threatEngine.reset()
 
+        tvSecurityStatus.text = "● PROTECTED"
         tvSecurityStatus.setTextColor(
             Color.rgb(53, 208, 127)
         )
@@ -122,7 +98,6 @@ class MainActivity : AppCompatActivity(),
         tvThreatScore.text = "0 / 100"
 
         tvThreatStatus.text = "SAFE"
-
         tvThreatStatus.setTextColor(
             Color.rgb(53, 208, 127)
         )
@@ -131,24 +106,20 @@ class MainActivity : AppCompatActivity(),
 
         btnArm.text = "🔓  STOP PROTECTION"
 
-
-        // Start real sensor monitoring
-
         sensorMonitor.startMonitoring()
-
 
         tvProximity.text = "ACTIVE"
         tvLight.text = "ACTIVE"
         tvMotion.text = "ACTIVE"
     }
 
-
     private fun disarmDevice() {
-
         isArmed = false
 
-        tvSecurityStatus.text = "● DISARMED"
+        sensorMonitor.stopMonitoring()
+        threatEngine.reset()
 
+        tvSecurityStatus.text = "● DISARMED"
         tvSecurityStatus.setTextColor(
             Color.rgb(245, 247, 250)
         )
@@ -159,7 +130,6 @@ class MainActivity : AppCompatActivity(),
         tvThreatScore.text = "0 / 100"
 
         tvThreatStatus.text = "SAFE"
-
         tvThreatStatus.setTextColor(
             Color.rgb(53, 208, 127)
         )
@@ -168,21 +138,10 @@ class MainActivity : AppCompatActivity(),
 
         btnArm.text = "🛡  START PROTECTION"
 
-
-        // Stop sensor monitoring
-
-        sensorMonitor.stopMonitoring()
-
-
         tvProximity.text = "READY"
         tvLight.text = "READY"
         tvMotion.text = "READY"
     }
-
-
-    // ------------------------------------------------
-    // PROXIMITY SENSOR
-    // ------------------------------------------------
 
     override fun onProximityChanged(value: Float) {
 
@@ -190,13 +149,19 @@ class MainActivity : AppCompatActivity(),
 
             tvProximity.text =
                 String.format("%.1f cm", value)
+
+            if (isArmed) {
+
+                val result =
+                    threatEngine.updateProximity(value)
+
+                updateThreatUI(
+                    result.score,
+                    result.level
+                )
+            }
         }
     }
-
-
-    // ------------------------------------------------
-    // LIGHT SENSOR
-    // ------------------------------------------------
 
     override fun onLightChanged(value: Float) {
 
@@ -204,13 +169,19 @@ class MainActivity : AppCompatActivity(),
 
             tvLight.text =
                 String.format("%.0f lux", value)
+
+            if (isArmed) {
+
+                val result =
+                    threatEngine.updateLight(value)
+
+                updateThreatUI(
+                    result.score,
+                    result.level
+                )
+            }
         }
     }
-
-
-    // ------------------------------------------------
-    // ACCELEROMETER
-    // ------------------------------------------------
 
     override fun onMotionChanged(value: Float) {
 
@@ -218,9 +189,60 @@ class MainActivity : AppCompatActivity(),
 
             tvMotion.text =
                 String.format("%.1f m/s²", value)
+
+            if (isArmed) {
+
+                val result =
+                    threatEngine.updateMotion(value)
+
+                updateThreatUI(
+                    result.score,
+                    result.level
+                )
+            }
         }
     }
 
+    private fun updateThreatUI(
+        score: Int,
+        level: ThreatEngine.ThreatLevel
+    ) {
+
+        tvThreatScore.text =
+            "$score / 100"
+
+        threatProgress.progress = score
+
+        when (level) {
+
+            ThreatEngine.ThreatLevel.SAFE -> {
+
+                tvThreatStatus.text = "SAFE"
+
+                tvThreatStatus.setTextColor(
+                    Color.rgb(53, 208, 127)
+                )
+            }
+
+            ThreatEngine.ThreatLevel.SUSPICIOUS -> {
+
+                tvThreatStatus.text = "SUSPICIOUS"
+
+                tvThreatStatus.setTextColor(
+                    Color.rgb(255, 184, 77)
+                )
+            }
+
+            ThreatEngine.ThreatLevel.HIGH_THREAT -> {
+
+                tvThreatStatus.text = "HIGH THREAT"
+
+                tvThreatStatus.setTextColor(
+                    Color.rgb(255, 92, 108)
+                )
+            }
+        }
+    }
 
     override fun onDestroy() {
 
@@ -228,7 +250,6 @@ class MainActivity : AppCompatActivity(),
 
         super.onDestroy()
     }
-
 
     private fun dpToPx(dp: Int): Int {
 
