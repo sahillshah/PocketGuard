@@ -333,197 +333,213 @@
     <!-- PROTECTION MODE OVERLAY -->
     <!-- ================================================= -->
 
-    <LinearLayout
+    <ScrollView
         android:id="@+id/modeSelectionOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#E6080B12"
-        android:gravity="center"
-        android:orientation="vertical"
+        android:fillViewport="true"
         android:padding="24dp"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:gravity="center"
+            android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Protection Mode"
-                android:textColor="#F5F7FA"
-                android:textSize="22sp"
-                android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
-                android:text="Choose how PocketGuard should protect your device."
-                android:textColor="#929DAE"
-                android:textSize="14sp" />
-
-            <!-- Table / Surface -->
             <LinearLayout
-                android:id="@+id/modeTable"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_secondary_button"
-                android:clickable="true"
-                android:focusable="true"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="24dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TABLE / SURFACE"
-                    android:textColor="#B8AEFF"
-                    android:textSize="16sp"
+                    android:text="Protection Mode"
+                    android:textColor="#F5F7FA"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="For desks, tables and other surfaces."
+                    android:layout_marginTop="7dp"
+                    android:text="Choose how PocketGuard should protect your device."
                     android:textColor="#929DAE"
-                    android:textSize="13sp" />
+                    android:textSize="14sp" />
 
-            </LinearLayout>
-
-            <!-- Pocket / Bag -->
-            <LinearLayout
-                android:id="@+id/modePocket"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_secondary_button"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="POCKET / BAG"
-                    android:textColor="#B8AEFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
+                <!-- Table / Surface -->
+                <LinearLayout
+                    android:id="@+id/modeTable"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="For phones kept inside a pocket or bag."
-                    android:textColor="#929DAE"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TABLE / SURFACE"
+                        android:textColor="#B8AEFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="For desks, tables and other surfaces."
+                        android:textColor="#929DAE"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+                <!-- Pocket / Bag -->
+                <LinearLayout
+                    android:id="@+id/modePocket"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="POCKET / BAG"
+                        android:textColor="#B8AEFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="For phones kept inside a pocket or bag."
+                        android:textColor="#929DAE"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCancelMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:text="CANCEL"
+                    android:textAllCaps="false"
+                    android:textColor="#F5F7FA"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
-
-            <Button
-                android:id="@+id/btnCancelMode"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_secondary_button"
-                android:text="CANCEL"
-                android:textAllCaps="false"
-                android:textColor="#F5F7FA"
-                android:textSize="14sp"
-                android:textStyle="bold" />
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
 
 
     <!-- ================================================= -->
     <!-- THREAT WARNING OVERLAY -->
     <!-- ================================================= -->
 
-    <LinearLayout
+    <ScrollView
         android:id="@+id/threatWarningOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#E6080B12"
-        android:gravity="center"
-        android:orientation="vertical"
+        android:fillViewport="true"
         android:padding="28dp"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="28dp">
+            android:gravity="center"
+            android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⚠"
-                android:textColor="#FF5C6C"
-                android:textSize="44sp"
-                android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvWarningTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="POTENTIAL THEFT DETECTED"
-                android:textColor="#F5F7FA"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvWarningMessage"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:text="Verify that you are the owner of this device."
-                android:textColor="#929DAE"
-                android:textSize="14sp" />
+                android:background="@drawable/bg_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="28dp">
 
-            <TextView
-                android:id="@+id/tvCountdown"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:text="10"
-                android:textColor="#FF5C6C"
-                android:textSize="56sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚠"
+                    android:textColor="#FF5C6C"
+                    android:textSize="44sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="seconds remaining"
-                android:textColor="#929DAE"
-                android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/tvWarningTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="POTENTIAL THEFT DETECTED"
+                    android:textColor="#F5F7FA"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnCancelThreat"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_secondary_button"
-                android:text="CANCEL / VERIFY"
-                android:textAllCaps="false"
-                android:textColor="#F5F7FA"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvWarningMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="Verify that you are the owner of this device."
+                    android:textColor="#929DAE"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="10"
+                    android:textColor="#FF5C6C"
+                    android:textSize="56sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="seconds remaining"
+                    android:textColor="#929DAE"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnCancelThreat"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:text="CANCEL / VERIFY"
+                    android:textAllCaps="false"
+                    android:textColor="#F5F7FA"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
 
 </FrameLayout>
